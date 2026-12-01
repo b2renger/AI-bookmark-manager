@@ -71,7 +71,9 @@ async function notionFetch(endpoint: string, method: string, token: string, prox
       // Handle network errors (CORS, Proxy down, etc.)
       console.error(`[NotionFetch] Network error during fetch to ${targetUrl}:`, error);
       throw new NotionError(
-        "Network Error: Failed to connect to Notion. Notion's API does not accept direct browser calls, so a proxy is required: set one under Settings > Proxy Configuration (your own Cloudflare Worker, or the local dev server when running npm run dev:proxy)."
+        proxyUrl && proxyUrl.trim()
+          ? "Network Error: Failed to connect to Notion through the proxy. Check the proxy URL under Settings > Proxy Configuration, or clear it to call Notion directly."
+          : "Network Error: Failed to connect to Notion. Check your connection. If the direct call keeps failing on this network, set a proxy under Settings > Proxy Configuration."
       );
     }
   }

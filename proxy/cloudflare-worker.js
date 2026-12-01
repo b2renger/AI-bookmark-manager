@@ -1,10 +1,12 @@
 /**
  * Private CORS proxy for AI Bookmark Manager, as a Cloudflare Worker.
  *
- * Why it exists: the published app is a static site. Notion's API and the X
- * API refuse calls made directly from a browser, so those two features need a
- * small relay. This Worker is that relay, running on your own free Cloudflare
- * account, so your tokens never pass through someone else's proxy.
+ * Why it exists: the published app is a static site, and the X API refuses
+ * calls made directly from a browser, so the X token needs a small relay.
+ * Notion's API accepts direct browser calls and does not need one; it stays
+ * in ALLOWED_HOSTS so the Worker can serve as a fallback on a network that
+ * blocks Notion. The Worker runs on your own free Cloudflare account, so
+ * your tokens never pass through someone else's proxy.
  *
  * It is deliberately not an open proxy:
  *  - only pages served from ALLOWED_ORIGINS may use it;
