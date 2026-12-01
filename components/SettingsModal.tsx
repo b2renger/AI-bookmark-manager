@@ -300,7 +300,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-colors dark:text-white"
               />
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Create an internal integration, then add it to your database from the database's Connections menu. Sync needs a proxy (below).
+                Create an internal integration, then add it to your database from the database's Connections menu. No proxy is needed.
               </p>
               <HelpLinks links={[
                 { label: 'Create an integration (Notion)', href: 'https://www.notion.so/profile/integrations' },
@@ -361,7 +361,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-colors dark:text-white"
               />
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Optional. Notion sync and the X API refuse direct browser calls, so they need a proxy you trust: your tokens pass through it. Summaries work without one. The guide shows how to run a private one for free.
+                Optional. Only the X API token needs it: the X API refuses direct browser calls. Summaries and Notion sync work without one. Use a proxy you trust, because your tokens pass through it. The guide shows how to run a private one for free.
               </p>
               <HelpLinks links={[
                 { label: 'Set up your own proxy (guide)', href: guideUrl('your-own-proxy') },

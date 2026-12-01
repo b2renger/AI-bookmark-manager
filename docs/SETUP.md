@@ -89,16 +89,16 @@ X may refuse a valid token if the developer account has no plan or credits. In t
 
 ## Notion
 
-Notion sync needs [your own proxy](#your-own-proxy): Notion's API refuses calls made directly from a web page.
+Notion sync needs only a token: the app calls Notion's API straight from your browser. No proxy is required.
 
 1. Open <https://www.notion.so/profile/integrations> and create an **internal** integration. Notion's guide: <https://www.notion.com/help/create-integrations-with-the-notion-api>.
 2. Give it the capabilities **Read content**, **Update content** and **Insert content**, then copy its secret (it starts with `ntn_` or `secret_`).
 3. In Notion, open the database you want to sync, open its **...** menu, choose **Connections**, and add your integration. Without this step the token works but sees no database.
-4. In the app: **Settings > Notion Integration**, paste the secret, set your proxy URL, then tap **Test Notion Connection**.
+4. In the app: **Settings > Notion Integration**, paste the secret, then tap **Test Notion Connection**.
 
 ## Your own proxy
 
-Needed only for **Notion sync** and the **X token**. Summaries work without it.
+Needed only for the **X token**. Summaries and Notion sync work without it. It can also serve as a fallback for Notion sync on a network that blocks Notion.
 
 Public CORS proxies are not a good fit here: your Notion and X tokens would pass through a third party, and they tend to block or charge for production sites. The repository includes a small private proxy you run on your own free Cloudflare account. It only accepts requests from your copy of the app and only forwards to the services listed in the file.
 

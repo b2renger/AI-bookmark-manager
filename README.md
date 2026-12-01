@@ -52,12 +52,13 @@ The score describes what was actually read, not how sure the model feels:
 
 ## What needs a proxy
 
-Browsers block direct calls to some services. Summaries work without a proxy, but these two features do not:
+Almost nothing. Summaries and Notion sync both work without a proxy: the app calls those services straight from your browser.
 
-- **Notion sync**
+One feature does need one, because the X API refuses calls made directly from a web page:
+
 - **The X API bearer token**
 
-The repository includes a small private proxy to run on your own free Cloudflare account (`proxy/cloudflare-worker.js`). See [Your own proxy](docs/SETUP.md#your-own-proxy). Public CORS proxies are not recommended: your tokens would pass through them.
+A proxy can also serve as a fallback for Notion sync on a network that blocks Notion. The repository includes a small private proxy to run on your own free Cloudflare account (`proxy/cloudflare-worker.js`). See [Your own proxy](docs/SETUP.md#your-own-proxy). Public CORS proxies are not recommended: your tokens would pass through them.
 
 ## Privacy
 
@@ -74,7 +75,7 @@ npm install
 npm run dev
 ```
 
-To also get the local CORS proxy at `/api/proxy` (for Notion sync), run `npm run dev:proxy` instead and choose "Local dev server" in the proxy settings.
+To also get the local CORS proxy at `/api/proxy` (for the X API token), run `npm run dev:proxy` instead and choose "Local dev server" in the proxy settings.
 
 ## Deploy to GitHub Pages
 
